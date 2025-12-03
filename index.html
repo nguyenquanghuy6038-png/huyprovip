@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandName - Trang Chủ & Sự Kiện</title>
+    <!-- Tailwind CSS (Dùng CDN cho tiện lợi, production nên cài đặt npm) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#10B981', // Emerald 500
+                        dark: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Hiệu ứng kính mờ cho menu */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased selection:bg-primary selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-primary"></i>
+                BRAND<span class="text-primary">NAME</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center font-medium">
+                <a href="#home" class="text-primary hover:text-primary transition">Trang chủ</a>
+                <a href="#about" class="text-gray-600 hover:text-primary transition">Giới thiệu</a>
+                <a href="#events" class="text-gray-600 hover:text-primary transition">Sự kiện</a>
+                <a href="#services" class="text-gray-600 hover:text-primary transition">Dịch vụ</a>
+                <a href="#contact" class="px-5 py-2.5 bg-primary text-white rounded-full hover:bg-indigo-700 transition shadow-lg shadow-indigo-500/30">
+                    Liên hệ ngay
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-800 focus:outline-none text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full left-0 top-full shadow-lg">
+            <div class="flex flex-col p-6 space-y-4 font-medium">
+                <a href="#home" class="mobile-link text-primary">Trang chủ</a>
+                <a href="#about" class="mobile-link text-gray-600">Giới thiệu</a>
+                <a href="#events" class="mobile-link text-gray-600">Sự kiện</a>
+                <a href="#services" class="mobile-link text-gray-600">Dịch vụ</a>
+                <a href="#contact" class="mobile-link text-center px-4 py-3 bg-primary text-white rounded-lg">Liên hệ ngay</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-primary text-sm font-semibold mb-6">
+                        👋 Chào mừng đến với sự kiện lớn nhất năm
+                    </span>
+                    <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-gray-900 mb-6">
+                        Kết Nối Tương Lai <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">Kiến Tạo Đột Phá</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Chúng tôi mang đến những giải pháp công nghệ và sự kiện đẳng cấp. Tham gia cùng cộng đồng hơn 10.000 thành viên ngay hôm nay.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#events" class="px-8 py-4 bg-primary text-white rounded-full font-semibold hover:bg-indigo-700 transition shadow-lg shadow-indigo-500/30 text-center">
+                            Xem Sự Kiện
+                        </a>
+                        <a href="#about" class="px-8 py-4 bg-white text-gray-700 border border-gray-200 rounded-full font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2 group">
+                            <i class="fa-regular fa-circle-play text-xl group-hover:text-primary transition"></i>
+                            Xem Video
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Image -->
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl blur-lg opacity-30 animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Hội nghị công nghệ" class="relative rounded-2xl shadow-2xl w-full object-cover transform hover:scale-[1.01] transition duration-500">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 -z-10 w-1/3 h-full bg-indigo-50 opacity-50 skew-x-12 translate-x-20"></div>
+    </section>
+
+    <!-- FEATURES / ABOUT SECTION -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tại sao chọn chúng tôi?</h2>
+                <p class="text-gray-600">Trải nghiệm dịch vụ chuyên nghiệp với tiêu chuẩn quốc tế và đội ngũ tận tâm.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary transition duration-300">
+                        <i class="fa-solid fa-rocket text-2xl text-primary group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Tốc độ vượt trội</h3>
+                    <p class="text-gray-600 leading-relaxed">Tối ưu hóa quy trình làm việc giúp tiết kiệm thời gian và tăng hiệu quả công việc lên gấp đôi.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-500 transition duration-300">
+                        <i class="fa-solid fa-shield-halved text-2xl text-green-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Bảo mật tuyệt đối</h3>
+                    <p class="text-gray-600 leading-relaxed">Hệ thống bảo mật đa lớp đảm bảo an toàn thông tin cho mọi sự kiện và dữ liệu khách hàng.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-orange-500 transition duration-300">
+                        <i class="fa-solid fa-users text-2xl text-orange-500 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Cộng đồng lớn mạnh</h3>
+                    <p class="text-gray-600 leading-relaxed">Kết nối với hàng nghìn chuyên gia trong ngành, mở rộng mạng lưới quan hệ của bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-primary font-bold uppercase tracking-wider text-sm">Lịch trình</span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2">Sự Kiện Sắp Tới</h2>
+                </div>
+                <a href="#" class="text-primary font-semibold hover:text-indigo-700 flex items-center gap-2 group">
+                    Xem tất cả <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Event 1 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:-translate-y-2 transition duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-center shadow-md">
+                            <p class="text-xs text-gray-500 font-bold uppercase">Tháng 12</p>
+                            <p class="text-xl font-bold text-primary">15</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                            <i class="fa-regular fa-clock"></i> 09:00 - 12:00
+                            <span class="mx-1">•</span>
+                            <i class="fa-solid fa-location-dot"></i> Hà Nội
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Hội thảo AI & Future</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">Khám phá tương lai của trí tuệ nhân tạo và cách nó thay đổi thế giới công nghệ hiện đại.</p>
+                        <a href="#" class="inline-block w-full text-center py-2.5 rounded-lg bg-gray-50 text-gray-700 font-semibold hover:bg-primary hover:text-white transition">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:-translate-y-2 transition duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-center shadow-md">
+                            <p class="text-xs text-gray-500 font-bold uppercase">Tháng 12</p>
+                            <p class="text-xl font-bold text-primary">22</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                            <i class="fa-regular fa-clock"></i> 14:00 - 17:00
+                            <span class="mx-1">•</span>
+                            <i class="fa-solid fa-location-dot"></i> TP.HCM
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Workshop Design UX</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">Hướng dẫn thực hành tư duy thiết kế lấy người dùng làm trung tâm cho người mới bắt đầu.</p>
+                        <a href="#" class="inline-block w-full text-center py-2.5 rounded-lg bg-gray-50 text-gray-700 font-semibold hover:bg-primary hover:text-white transition">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:-translate-y-2 transition duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-center shadow-md">
+                            <p class="text-xs text-gray-500 font-bold uppercase">Tháng 01</p>
+                            <p class="text-xl font-bold text-primary">05</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                            <i class="fa-regular fa-clock"></i> 18:00 - 21:00
+                            <span class="mx-1">•</span>
+                            <i class="fa-solid fa-location-dot"></i> Online
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Networking Night</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">Giao lưu trực tuyến với các CEO hàng đầu trong lĩnh vực Startup công nghệ.</p>
+                        <a href="#" class="inline-block w-full text-center py-2.5 rounded-lg bg-gray-50 text-gray-700 font-semibold hover:bg-primary hover:text-white transition">Đăng ký ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute bottom-0 right-0 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Info -->
+                <div class="lg:w-5/12">
+                    <span class="text-primary font-bold uppercase tracking-wider text-sm mb-2 block">Liên hệ</span>
+                    <h2 class="text-3xl font-bold mb-6">Bạn cần hỗ trợ? <br>Hãy gửi tin nhắn cho chúng tôi.</h2>
+                    <p class="text-gray-400 mb-10 leading-relaxed">Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giải đáp mọi thắc mắc của bạn 24/7. Đừng ngần ngại liên hệ!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0 text-primary">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Địa chỉ</h4>
+                                <p class="text-gray-400">123 Đường ABC, Quận 1, TP.HCM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0 text-primary">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Hotline</h4>
+                                <p class="text-gray-400">090 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0 text-primary">
+                                <i class="fa-solid fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Email</h4>
+                                <p class="text-gray-400">contact@brandname.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:w-7/12 bg-white rounded-2xl p-8 text-gray-800 shadow-2xl">
+                    <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-600">Họ và tên</label>
+                                <input type="text" placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-600">Email</label>
+                                <input type="email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2 text-gray-600">Chủ đề</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                <option>Tư vấn sự kiện</option>
+                                <option>Hợp tác kinh doanh</option>
+                                <option>Hỗ trợ kỹ thuật</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2 text-gray-600">Nội dung</label>
+                            <textarea rows="4" placeholder="Nhập nội dung tin nhắn..." class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-indigo-700 transition transform hover:-translate-y-1 shadow-lg shadow-indigo-500/30">
+                            Gửi Tin Nhắn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-50 border-t border-gray-200 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-bold text-gray-800 flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-layer-group text-primary"></i>
+                        BRAND<span class="text-primary">NAME</span>
+                    </a>
+                    <p class="text-gray-500 mb-6">Kết nối mọi người thông qua công nghệ và những trải nghiệm sự kiện tuyệt vời nhất.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white hover:border-primary transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white hover:border-primary transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white hover:border-primary transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Liên kết</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-primary transition">Trang chủ</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Giới thiệu</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Sự kiện</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Dịch vụ</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-primary transition">Tổ chức sự kiện</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Giải pháp Marketing</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Thiết kế sáng tạo</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Tư vấn chiến lược</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Đăng ký nhận tin</h4>
+                    <p class="text-gray-500 mb-4 text-sm">Nhận thông tin về các sự kiện mới nhất.</p>
+                    <div class="flex">
+                        <input type="text" placeholder="Email của bạn" class="w-full px-4 py-2 bg-white border border-gray-300 rounded-l-lg focus:outline-none focus:border-primary">
+                        <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2023 BrandName. All rights reserved. Designed by Expert.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Đổi icon
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Tự động đóng menu khi click vào link trên mobile
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Sticky Navbar Effect (Hiệu ứng khi cuộn trang)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md', 'py-2');
+                navbar.classList.remove('py-4', 'shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-2');
+                navbar.classList.add('py-4', 'shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
